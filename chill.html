@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Music Player</title>
+
+    <style>
+        body {
+            background:olive;
+            color: white;
+            font-family: sans-serif;
+            padding: 20px;
+
+        }
+
+        .song {
+            background: #222;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+
+
+        }
+
+        .can button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-left: 30px;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #121216;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #1db954;
+        }
+
+        .sidebar nav a {
+            color: #a7a7a7;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: block;
+            font-weight: 600;
+            transition: 0.3s;
+
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: #ffffff;
+            background-color: #1e1e24;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .song-list {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+
+        .song-list li {
+            list-style-position: inside;
+        }
+        h2{
+            text-align:center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="sidebar">
+        <h1 class="logo">🎵 BeatStream</h1>
+        <nav>
+            <a href="test.html" class="active">🏠 Discover</a>
+            <a href="song.html">🔥 Trending</a>
+            <a href="album.html">💿 Albums</a>
+            <a href="favourite.html">❤️ Favorites</a>
+        </nav>
+    </div>
+    <div class="main-content">
+    <h2>Chill Vibes</h2>
+    <ol class="song-list">
+    <li class="song" onclick="selectSong(0)">
+    Too Sweet(Hozier)
+</li>
+
+    <li class="song" onclick="selectSong(1)">
+
+        Love for you (loveli lori & ovg)
+    </li>
+    <li class="song" onclick="selectSong(2)">
+
+        My Love Mine All Mine (Mitski)
+    </li>
+    <li class="song" onclick="selectSong(3)">
+
+        About you (The 1975)
+    </li>
+    <li class="song" onclick="selectSong(4)">
+
+        My Love Will Never Die (The Channels)
+    </li >
+    <li  class="song" onclick="selectSong(5)">
+
+        There Is No Start There Is No End l.opus
+    </li >
+    <li  class="song" onclick="selectSong(6)">
+
+     Athet_To_Say (NJ&JIXK GABBY)
+    </li >
+    </ol>
+    <br>
+
+    <div class="can">
+        <button onclick="prevSong()">⏮ Prev</button>
+        <button onclick="nextSong()">⏭ Next</button>
+    </div>
+
+    <audio id="player" controls></audio>
+
+    <script>
+
+        function playSong(song) {
+
+            let player =
+                document.getElementById("player");
+
+            player.src = song;
+
+            player.play();
+        }
+
+
+
+        let songs = [
+    "music/Too Sweet.opus",
+    "music/love for you.opus",
+    "music/My Love Mine All Mine.opus",
+    "music/About You.opus",
+    "music/My Love Will Never Die.opus",
+    "music/There Is No Start There Is No End l.opus",
+    "music/Athet_To_Say.m4a",
+];
+
+        let currentSong = 0;
+
+        let player =
+            document.getElementById("player");
+
+        /*function playSong(song) {
+ 
+            player.src = song;
+ 
+            player.play();
+        }*/
+
+        // Play selected song
+        function selectSong(index) {
+
+            currentSong = index;
+
+            playSong(songs[currentSong]);
+        }
+
+        // Next Song
+        function nextSong() {
+
+            currentSong++;
+
+            if (currentSong >= songs.length) {
+                currentSong = 0;
+            }
+
+            playSong(songs[currentSong]);
+        }
+
+        // Previous Song
+        function prevSong() {
+
+            currentSong--;
+
+            if (currentSong < 0) {
+                currentSong = songs.length - 1;
+            }
+
+            playSong(songs[currentSong]);
+        }
+
+        // Auto next song
+        player.addEventListener("ended", nextSong);
+
+    </script>
+</body>
+
+</html>

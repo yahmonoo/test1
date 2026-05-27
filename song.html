@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Music Player</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: black;
+            color: white;
+            font-family: sans-serif;
+            padding: 20px;
+
+        }
+
+        .song {
+            background: #222;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+
+
+        }
+
+        .can button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #121216;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #1db954;
+        }
+
+        .sidebar nav a {
+            color: #a7a7a7;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: block;
+            font-weight: 600;
+            transition: 0.3s;
+
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: #ffffff;
+            background-color: #1e1e24;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="sidebar">
+        <h1 class="logo">🎵 BeatStream</h1>
+        <nav>
+            <a href="test.html" class="active">🏠 Discover</a>
+            <a href="song.html">🔥 Trending</a>
+            <a href="album.html">💿 Albums</a>
+            
+        </nav>
+    </div>
+    <div class="main-content">
+        <h1>Trending Songs</h1>
+        <div class="song" onclick="playSong('music/Stuck_with_U.m4a')">
+
+            Stuck With U (Ariana_Grande,Justin_Bieber)
+        </div>
+
+        <div class="song" onclick="playSong('music/1.m4a')">
+
+            Positions (Ariana_Grande)
+        </div>
+        <div class="song" onclick="playSong('music/2.m4a')">
+
+            Into_You (Ariana_Grande)
+        </div>
+        <div class="song" onclick="playSong('music/Addison Rae - Diet Pepsi.mp3')">
+
+            Diet Pepsi (Addison Rae)
+        </div>
+        <div class="song" onclick="playSong('music/Sure Thing_Miguel.mp3')">
+
+            Sure Thing (Miguel)
+        </div>
+        <div class="song" onclick="playSong('music/4.m4a')">
+
+            DayDreamin (Ariana_Grande)
+        </div>
+        <div class="song" onclick="playSong('music/On the Floor.opus')">
+
+            On The Floor ( Jennifer Lopez, Pitbull )
+        </div>
+        <br>
+
+        <div class="can">
+            <button onclick="prevSong()">⏮ Prev</button>
+            <button onclick="nextSong()">⏭ Next</button>
+        </div>
+
+        <audio id="player" controls></audio>
+
+        <script>
+
+            function playSong(song) {
+
+                let player =
+                    document.getElementById("player");
+
+                player.src = song;
+
+                player.play();
+            }
+
+
+
+            let songs = [
+                "music/Stuck_with_U.m4a",
+                "music/1.m4a",
+                "music/2.m4a",
+                "music/Addison Rae - Diet Pepsi.mp3",
+                "music/Sure Thing_Miguel.mp3",
+                "music/4.m4a"
+            ];
+
+            let currentSong = 0;
+
+            let player =
+                document.getElementById("player");
+
+            /*function playSong(song) {
+    
+                player.src = song;
+    
+                player.play();
+            }*/
+
+            // Play selected song
+            function selectSong(index) {
+
+                currentSong = index;
+
+                playSong(songs[currentSong]);
+            }
+
+            // Next Song
+            function nextSong() {
+
+                currentSong++;
+
+                if (currentSong >= songs.length) {
+                    currentSong = 0;
+                }
+
+                playSong(songs[currentSong]);
+            }
+
+            // Previous Song
+            function prevSong() {
+
+                currentSong--;
+
+                if (currentSong < 0) {
+                    currentSong = songs.length - 1;
+                }
+
+                playSong(songs[currentSong]);
+            }
+
+            // Auto next song
+            player.addEventListener("ended", nextSong);
+
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Artist Albums</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            padding: 30px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .albums {
+            display: flex;
+            gap: 20px;
+
+        }
+
+        .album {
+            background: #222;
+            width: 200px;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            background-image: 1.webp;
+
+        }
+
+        .album img {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+        }
+
+        .songs {
+            margin-top: 40px;
+        }
+
+        .song {
+            background: #1e1e1e;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .song:hover {
+            background: #333;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #121216;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #1db954;
+        }
+
+        .sidebar nav a {
+            color: #a7a7a7;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: block;
+            font-weight: 600;
+            transition: 0.3s;
+
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: #ffffff;
+            background-color: #1e1e24;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h1 class="logo">🎵 BeatStream</h1>
+        <nav>
+            <a href="test.html" class="active">🏠 Discover</a>
+            <a href="song.html">🔥 Trending</a>
+            <a href="album.html">💿 Albums</a>
+           
+        </nav>
+    </div>
+    <div class="main-content">
+
+        <h1>Artist Albums</h1>
+
+        <div class="albums">
+
+            <div class="album" onclick="showAriana()">
+                <img src="1.webp">
+                <h3>Ariana Grande</h3>
+                <p>Songs</p>
+            </div>
+
+            <div class="album" onclick="showJustin()">
+                <img src="2.webp">
+                <h3>Justin Bieber</h3>
+                <p>Songs</p>
+            </div>
+            <div class="album" onclick="showLana()">
+                <img src="music/ll.webp">
+                <h3>Lana Del Ray</h3>
+                <p>Songs</p>
+            </div>
+
+        </div>
+
+        <div class="songs" id="songs">
+
+        </div>
+
+        <audio id="audio" controls style="margin-top:30px; width:300px;"></audio>
+
+        <script>
+
+            let songsDiv = document.getElementById("songs");
+
+            let audio = document.getElementById("audio");
+
+            function playSong(song) {
+
+                audio.src = song;
+
+                audio.play();
+            }
+
+            function showAriana() {
+
+                songsDiv.innerHTML = `
+
+                <div class="song"
+                onclick="playSong('music/2.m4a')">
+
+                    Into You
+
+                </div>
+
+                <div class="song"
+                onclick="playSong('music/4.m4a')">
+
+                    DayDreamin'
+
+                </div>
+
+                <div class="song"
+                onclick="playSong('music/34+35.m4a')">
+
+                34+35
+
+                </div>
+
+                 
+
+                <div class="song"
+                onclick="playSong('music/Social House Boyfriend.m4a')">
+
+                Social House Boyfriend
+
+                </div>
+
+            `;
+            }
+
+            function showJustin() {
+
+                songsDiv.innerHTML = `
+
+                <div class="song"
+                onclick="playSong('music/Stuck_with_U.m4a')">
+
+                    Stuck With U
+
+                </div>
+
+                <div class="song"
+                onclick="playSong('music/Baby.mp3')">
+
+                    Baby
+
+                </div>
+
+            `;
+            }
+            function showLana() {
+
+                songsDiv.innerHTML = `
+
+                <div class="song"
+                onclick="playSong('music/Cinnamon Girl.flac')">
+
+                    Cinnamon Girl
+
+                </div>
+
+                <div class="song"
+                onclick="playSong('music/Norman F Rockwell.m4a')">
+
+                    Norman F Rockwell
+
+                </div>
+                <div class="song"
+                onclick="playSong('music/Salvatore.mp3')">
+
+                    Salvatore
+
+                </div>
+                <div class="song"
+                onclick="playSong('Margaret.flac')">
+
+                    Margaret
+
+                </div>
+                <div class="song"
+                onclick="playSong('music/Summer Time Sadness.mp3')">
+
+                    Summer Time Sadness
+
+                </div>
+                <div class="song"
+                onclick="playSong('country club.mp3')">
+
+                    Country Club
+
+                </div>
+
+
+            `;
+            }
+
+        </script>
+
+</body>
+
+</html>

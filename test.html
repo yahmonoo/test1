@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatStream - Real Trending Music</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0e;
+            color: #ffffff;
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+
+        .sidebar {
+            width: 240px;
+            background-color: #121216;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            flex: 1;
+            padding: 30px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 800px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background-color: white;
+            color: black;
+            outline: none;
+        }
+
+       .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .collection-card {
+            padding: 30px 20px;
+            border-radius: 15px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .songs-list {
+            background-color: #121216;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .song-row {
+            display: grid;
+            grid-template-columns: 50px 2fr 2fr 80px;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .song-row:hover,
+        .song-row.playing {
+            background-color: rgb(87, 85, 85);
+        }
+
+
+        .logo {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #1db954;
+        }
+
+        .sidebar nav a {
+            color: #a7a7a7;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: block;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: #ffffff;
+            background-color: #1e1e24;
+        }
+
+
+
+
+        .user-profile {
+            background: #1db954;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+
+        h3 a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .song-rank {
+            font-weight: bold;
+            color: #a7a7a7;
+        }
+
+        .song-title {
+            font-weight: 600;
+        }
+
+        .song-row.playing .song-title {
+            color: #1db954;
+
+        }
+
+        .song-artist,
+        .song-duration {
+            color: #a7a7a7;
+        }
+
+        .song-duration {
+            text-align: right;
+        }
+
+        /* Bottom Audio Player Bar */
+        .audio-player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #18181c;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #282830;
+            z-index: 100;
+            display: none;
+
+        }
+
+        .player-song-info .current-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .player-song-info .current-artist {
+            font-size: 13px;
+            color: #a7a7a7;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .control-btn:hover {
+            color: #1db954;
+        }
+
+        .play-main-btn {
+            background-color: white;
+            color: black;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .play-main-btn:hover {
+            background-color: #1db954;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #volume-slider {
+            accent-color: #1db954;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <h1 class="logo">🎵 BeatStream</h1>
+        <nav>
+            <a href="test.html" class="active">🏠 Discover</a>
+            <a href="song.html">🔥 Trending</a>
+            <a href="album.html">💿 Albums</a>
+            <!--<a href="favourite.html">❤️ Favorites</a>-->
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <header>
+            <input type="text" id="search" class="search-bar" placeholder="Search songs, artists...">
+
+            <!--<ul id="songList">
+                <li>Fxxboy - BLACKPINK</li>
+                <li>Soul - Yair Yint Aung</li>
+                <li>Midnight Stroll HipHop - Lofi Hour</li>
+                <li>Summer Breeze Electronic - Simon Curtis</li>
+                <li>Stuck with U - Justin Bieber</li>
+            </ul>-->
+            <div class="user-profile">Premium User</div>
+        </header>
+
+        <!-- Trending Collections -->
+        <section class="section">
+            <h2 class="section-title">Trending Collections</h2>
+            <div class="collection-grid">
+                <div class="collection-card" style="background: linear-gradient(135deg, #833ab4, #fd1d1d);">
+                    <h3><a href="global.html">Global Top 10</a></h3>
+                    <p>The most played tracks globally right now.</p>
+                </div>
+                <div class="collection-card" style="background: linear-gradient(135deg, #22c1c3, #fdbb2d);">
+                    <h3><a href="chill.html">Chill Vibes</a></h3>
+                    <p>Relax and unwind with soft lo-fi beats.</p>
+                </div>
+                <div class="collection-card" style="background: linear-gradient(135deg, #3f51b5, #00bcd4);">
+                    <h3><a href="workout.html">Workout Energy</a></h3>
+                    <p>Boost your dopamine with high BPM tracks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Songs List -->
+        <section class="section" style="margin-bottom: 120px;">
+            <h2 class="section-title">Today's Trending Songs</h2>
+            <div class="songs-list" id="trending-songs-container">
+
+
+            </div>
+        </section>
+    </div>
+
+
+    <audio id="main-audio" src=""></audio>
+
+
+    <div class="audio-player" id="player-bar">
+        <div class="player-song-info">
+            <div class="current-title" id="current-title">Song Title</div>
+            <div class="current-artist" id="current-artist">Artist Name</div>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn" id="prev-btn">⏮</button>
+            <button class="control-btn play-main-btn" id="master-play-btn">▶</button>
+            <button class="control-btn" id="next-btn">⏭</button>
+        </div>
+        <div class="volume-control">
+            <span>🔊</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+        </div>
+    </div>
+    
+    <script src="test.js"></script>
+</body>
+
+</html>

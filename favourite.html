@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Music Player</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    .song {
+      margin: 10px;
+      padding: 10px;
+      border: 1px solid white;
+    }
+
+    button {
+      margin: 5px;
+      padding: 5px 10px;
+    }
+
+    #favourite-list {
+      margin-top: 30px;
+      border-top: 2px solid white;
+      padding-top: 20px;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #121216;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      z-index: 10;
+      left: 0;
+      top: 0;
+    }
+
+    .logo {
+      font-size: 24px;
+      margin-bottom: 40px;
+      color: #1db954;
+    }
+
+    .sidebar nav a {
+      color: #a7a7a7;
+      text-decoration: none;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: block;
+      font-weight: 600;
+      transition: 0.3s;
+
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: #ffffff;
+      background-color: #1e1e24;
+    }
+
+    .main-content {
+      margin-left: 240px;
+      padding: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <h1 class="logo">🎵 BeatStream</h1>
+    <nav>
+      <a href="test.html" class="active">🏠 Discover</a>
+      <a href="song.html">🔥 Trending</a>
+      <a href="album.html">💿 Albums</a>
+      <a href="favourite.html">❤️ Favorites</a>
+    </nav>
+  </div>
+  <div class="main-content">
+
+
+    <h2>All Songs</h2>
+
+    <div class="song">
+      <p>Positions (Ariana_Grande)</p>
+
+      <audio controls>
+        <source src="music/1.m4a" type="audio/mp3">
+      </audio>
+
+      <button onclick="addFavourite('Positions (Ariana_Grande)','music/song1.mp3')">
+        ❤️ Favourite
+      </button>
+    </div>
+
+    <div class="song">
+      <p>Into_You (Ariana_Grande)</p>
+
+      <audio controls>
+        <source src="music/2.m4a" type="audio/mp3">
+      </audio>
+
+      <button onclick="addFavourite('Song Two','music/song2.mp3')">
+        ❤️ Favourite
+      </button>
+    </div>
+
+    <!-- Favourite List -->
+    <div id="favourite-list">
+      <h2>Favourite Songs</h2>
+
+      <div id="favSongs"></div>
+    </div>
+
+    <script>
+      function addFavourite(songName, songSrc) {
+        const favContainer = document.getElementById("favSongs");
+
+        // new div create
+        const songDiv = document.createElement("div");
+        songDiv.classList.add("song");
+
+        songDiv.innerHTML = `
+    <p>${songName}</p>
+    <audio controls>
+      <source src="${songSrc}" type="audio/mp3">
+    </audio>
+  `;
+
+        favContainer.appendChild(songDiv);
+      }
+    </script>
+
+
+</body>
+
+</html>
